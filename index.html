@@ -442,7 +442,8 @@
   function waLink(text){ return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text); }
   function reserveText(p){
     return "Oi, Nívea! Vi no bazar online e quero reservar esta peça: " + p.name +
-      " (" + p.size + ") por " + fmtPrice(p.price) + ". Ainda está disponível?";
+      " (" + p.size + ") por " + fmtPrice(p.price) + ". Ainda está disponível?\n\nFoto da peça: " +
+      location.origin + "/assets/" + p.img;
   }
 
   var state = { cat: "Todas", onlyAvailable: false };
