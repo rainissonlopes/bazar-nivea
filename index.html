@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Bazar Online da Nívea — última chance do ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff8fa; --bg-soft:#fdf0f3; --ink:#4a0f20; --ink-soft:#96616f;
+    --bordo:#641228; --bordo-deep:#4a0d1f; --rosa:#f3cdd8; --rosa-soft:#fae9ee;
+    --line:#f0d7de; --gold:#b98a4e; --wa:#1faa55; --wa-deep:#148544;
+    --shadow:0 24px 50px -30px rgba(100,18,40,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Jost",system-ui,sans-serif; font-weight:300; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block; max-width:100%}
+  a{color:inherit}
+  button{font:inherit; cursor:pointer; background:none; border:0; color:inherit}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 20px}
+
+  .preview-bar{
+    background:var(--bordo-deep); color:#f7dfe7; text-align:center;
+    font-size:.8rem; font-weight:400; letter-spacing:.03em; padding:8px 16px;
+  }
+  .preview-bar strong{font-weight:500; color:#fff}
+
+  .hero{background:linear-gradient(180deg,var(--bg-soft),var(--bg)); text-align:center; padding:52px 20px 34px}
+  .selo{
+    display:inline-block; border:1px solid var(--rosa); color:var(--bordo); background:#fff;
+    border-radius:999px; padding:5px 18px; font-size:.74rem; letter-spacing:.28em;
+    text-transform:uppercase; font-weight:500;
+  }
+  h1{
+    font-family:"Cormorant Garamond",Georgia,serif; font-weight:500;
+    font-size:clamp(2.6rem,6vw,4rem); line-height:1.05; margin:18px 0 8px; color:var(--bordo);
+  }
+  .hero-sub{font-size:1.05rem; color:var(--ink-soft); margin:0 auto; max-width:32rem}
+  /* Acesso por tempo limitado: selo bordô sólido, o elemento de maior peso do hero depois do título */
+  .hero-access{
+    display:inline-flex; align-items:center; justify-content:center; gap:11px;
+    margin:24px auto 0; max-width:min(92vw,34rem);
+    background:var(--bordo); color:#fff8fa;
+    border-radius:999px; padding:12px 28px;
+    font-size:1rem; font-weight:500; letter-spacing:.015em; line-height:1.35;
+    box-shadow:0 18px 34px -20px rgba(100,18,40,.65);
+  }
+  .hero-access em{
+    font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-weight:600;
+    font-size:1.22em; color:var(--rosa); letter-spacing:0;
+  }
+  .hero-access-dot{
+    display:inline-block; vertical-align:middle; margin:-2px 10px 0 0;
+    width:8px; height:8px; border-radius:50%;
+    background:var(--rosa); box-shadow:0 0 0 4px rgba(243,205,216,.22);
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    min-height:48px; padding:12px 30px; border-radius:999px; text-decoration:none;
+    font-weight:500; font-size:.98rem; border:1px solid transparent; transition:background .15s ease, transform .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-wa{background:var(--wa); color:#fff}
+  .btn-wa:hover{background:var(--wa-deep)}
+  .btn-ghost{background:transparent; border-color:var(--bordo); color:var(--bordo)}
+  .btn svg{width:19px;height:19px;flex:none}
+
+  .filters-bar{
+    position:sticky; top:0; z-index:30;
+    background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line); padding:16px 0 14px; margin-bottom:34px;
+  }
+  .filters{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+  .filter-btn{
+    min-height:40px; padding:8px 20px; border-radius:999px; border:1px solid var(--line);
+    background:#fff; color:var(--ink-soft); font-size:.92rem; font-weight:400;
+    transition:all .15s ease;
+  }
+  .filter-btn:hover{border-color:var(--rosa); color:var(--bordo)}
+  .filter-btn[aria-pressed="true"]{background:var(--bordo); border-color:var(--bordo); color:#fff8fa; font-weight:500}
+  .filter-meta{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; justify-content:center; margin-top:12px}
+  .toggle-btn{font-size:.88rem; color:var(--ink-soft); font-weight:400; padding:6px 4px; display:inline-flex; align-items:center; gap:8px}
+  .toggle-btn .track{
+    width:36px; height:20px; border-radius:999px; border:1px solid var(--rosa); background:#fff;
+    position:relative; transition:background .15s ease; flex:none;
+  }
+  .toggle-btn .track::after{
+    content:""; position:absolute; top:2px; left:2px; width:14px; height:14px;
+    border-radius:50%; background:var(--rosa); transition:all .15s ease;
+  }
+  .toggle-btn[aria-pressed="true"]{color:var(--bordo); font-weight:500}
+  .toggle-btn[aria-pressed="true"] .track{background:var(--bordo); border-color:var(--bordo)}
+  .toggle-btn[aria-pressed="true"] .track::after{left:18px; background:#fff}
+  .count{color:var(--ink-soft); font-size:.88rem}
+
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:28px 22px; padding-bottom:10px}
+  .card{text-align:left; padding:0; display:block; width:100%}
+  .card-photo{
+    position:relative; aspect-ratio:3/4; overflow:hidden; border-radius:18px;
+    background:var(--rosa-soft); display:block;
+  }
+  .card-photo img{width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .4s ease}
+  .card:hover .card-photo img{transform:scale(1.03)}
+  .badge{
+    position:absolute; top:12px; left:12px; padding:4px 12px; border-radius:999px;
+    font-size:.72rem; font-weight:500; letter-spacing:.05em;
+    background:rgba(255,248,250,.92); color:#0e6b35;
+  }
+  .badge-off{background:rgba(74,13,31,.88); color:#fbeef2}
+  .card.reserved .card-photo img{filter:saturate(.5)}
+  .card-info{padding:12px 4px 0; display:block}
+  .card h3{
+    font-family:"Cormorant Garamond",Georgia,serif; font-weight:500;
+    font-size:1.22rem; line-height:1.2; margin:0 0 3px; color:var(--ink);
+  }
+  .card-line{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+  .card-size{font-size:.88rem; color:var(--ink-soft)}
+  .card-price{font-size:1.02rem; font-weight:500; color:var(--bordo); white-space:nowrap}
+  .empty{grid-column:1/-1; text-align:center; color:var(--ink-soft); padding:48px 0; font-size:1.02rem}
+
+  .como-funciona{
+    margin:64px 0 0; background:var(--bordo-deep); color:#fbeef2; border-radius:26px;
+    padding:40px 34px; text-align:center;
+  }
+  .como-funciona h2{font-family:"Cormorant Garamond",Georgia,serif; font-weight:500; font-size:clamp(1.8rem,4.5vw,2.4rem); margin:0}
+  .steps{
+    list-style:none; margin:28px auto 0; padding:0; max-width:860px;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  .step-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:38px; height:38px; border-radius:50%; margin-bottom:10px;
+    border:1px solid rgba(243,205,216,.55); color:var(--rosa);
+    font-family:"Cormorant Garamond",Georgia,serif; font-size:1.2rem; font-weight:500;
+  }
+  .steps h3{font-family:"Cormorant Garamond",Georgia,serif; font-weight:500; font-size:1.32rem; line-height:1.2; margin:0 0 4px; color:#fff}
+  .steps p{color:var(--rosa); margin:0; font-size:.95rem}
+  footer{padding:40px 20px calc(36px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); text-align:center; color:var(--ink-soft); font-size:.88rem}
+  footer .brand{font-family:"Cormorant Garamond",Georgia,serif; font-size:1.45rem; color:var(--bordo); font-weight:500}
+  footer p{max-width:36rem; margin:8px auto 0}
+
+  .modal-backdrop{
+    position:fixed; inset:0; z-index:60; background:rgba(58,10,26,.5);
+    display:none; align-items:flex-end; justify-content:center;
+  }
+  .modal-backdrop.open{display:flex}
+  .modal{
+    background:#fff; color:var(--ink); width:100%; max-width:880px; max-height:92dvh; overflow:auto;
+    border-radius:26px 26px 0 0; box-shadow:var(--shadow); position:relative;
+  }
+  [hidden]{display:none !important}
+  @media (min-width:720px){
+    .modal-backdrop{align-items:center; padding:28px}
+    .modal{border-radius:26px}
+  }
+  .modal-close{
+    position:absolute; top:14px; right:14px; z-index:5; width:40px; height:40px;
+    border-radius:50%; background:rgba(255,248,250,.94); color:var(--bordo);
+    font-size:1.25rem; line-height:1; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 18px -8px rgba(74,13,31,.45);
+  }
+  .modal-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+
+  /* Galeria da peça: foto inteira, sem corte */
+  .gallery{background:var(--rosa-soft); display:flex; flex-direction:column; min-width:0}
+  .gallery-stage{position:relative; flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden}
+  .gallery-main{display:block; width:100%; padding:0; cursor:zoom-in}
+  .gallery-main img{width:100%; height:auto; max-height:78dvh; object-fit:contain; margin:0 auto}
+  .gallery-badges{position:absolute; top:14px; left:14px; z-index:2; display:flex; flex-direction:column; gap:6px; align-items:flex-start}
+  .cond-badge,.reserved-badge{padding:4px 12px; border-radius:999px; font-size:.78rem; font-weight:500; letter-spacing:.02em}
+  .cond-badge{background:rgba(255,248,250,.94); color:var(--bordo)}
+  .reserved-badge{background:rgba(74,13,31,.88); color:#fbeef2}
+  .gallery-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:2;
+    width:40px; height:40px; border-radius:50%;
+    background:rgba(255,248,250,.94); color:var(--bordo);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 18px -8px rgba(74,13,31,.45);
+  }
+  .gallery-arrow svg{width:20px; height:20px}
+  .gal-prev{left:12px}
+  .gal-next{right:12px}
+  .gallery-counter{
+    position:absolute; left:14px; bottom:14px; z-index:2;
+    background:rgba(74,13,31,.55); color:#fff; padding:4px 11px;
+    border-radius:999px; font-size:.78rem; font-weight:400;
+  }
+  .zoom-hint{
+    position:absolute; right:14px; bottom:14px; z-index:2; pointer-events:none;
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(74,13,31,.55); color:#fff; padding:5px 12px;
+    border-radius:999px; font-size:.76rem; font-weight:400;
+  }
+  .zoom-hint svg{width:14px; height:14px}
+  .gallery-thumbs{
+    display:flex; flex-wrap:wrap; gap:8px; padding:12px 14px;
+    background:#fff; border-top:1px solid var(--line);
+  }
+  .gallery-thumb{
+    width:54px; height:68px; padding:0; border-radius:10px; overflow:hidden;
+    border:2px solid transparent; opacity:.6; transition:opacity .15s ease, border-color .15s ease;
+  }
+  .gallery-thumb img{width:100%; height:100%; object-fit:cover}
+  .gallery-thumb:hover{opacity:.9}
+  .gallery-thumb[aria-current="true"]{border-color:var(--bordo); opacity:1}
+
+  /* Foto ampliada em tela cheia */
+  .lightbox{
+    position:fixed; inset:0; z-index:80; background:rgba(38,6,18,.96);
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  .lightbox img{
+    max-width:100vw; max-height:100dvh; width:auto; height:auto; object-fit:contain;
+    cursor:zoom-in; touch-action:none; user-select:none; -webkit-user-drag:none;
+  }
+  .lightbox img.zoomed{cursor:grab}
+  .lightbox-close{
+    position:absolute; top:calc(14px + env(safe-area-inset-top,0px)); right:14px; z-index:2;
+    width:42px; height:42px; border-radius:50%;
+    background:rgba(255,248,250,.94); color:var(--bordo);
+    font-size:1.3rem; line-height:1; display:flex; align-items:center; justify-content:center;
+  }
+  .lightbox-status{
+    position:absolute; left:50%; transform:translateX(-50%); z-index:2; white-space:nowrap;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    color:#f7dfe7; font-size:.85rem; font-weight:400;
+    background:rgba(74,13,31,.55); padding:5px 14px; border-radius:999px; pointer-events:none;
+  }
+
+  .modal-body{padding:34px 32px calc(30px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); display:flex; flex-direction:column}
+  .modal h3{font-family:"Cormorant Garamond",Georgia,serif; font-weight:500; font-size:2rem; line-height:1.12; margin:0 0 4px; color:var(--bordo)}
+  .modal-size{color:var(--ink-soft); margin:0 0 16px; font-size:1rem}
+  .modal-price{font-family:"Cormorant Garamond",Georgia,serif; font-size:2.2rem; font-weight:600; color:var(--bordo); line-height:1}
+  .modal-price-note{font-size:.8rem; color:var(--ink-soft); margin:5px 0 16px}
+  .modal-desc{color:var(--ink-soft); margin:0 0 24px; font-size:1rem}
+  .modal-actions{display:grid; gap:10px; margin-top:auto}
+  .modal-actions .btn{width:100%}
+  .btn-disabled{
+    display:flex; align-items:center; justify-content:center; min-height:50px;
+    background:var(--rosa-soft); color:var(--ink-soft); border-radius:999px; font-weight:500;
+  }
+  .pay-note{
+    display:none; background:var(--bg-soft); border:1px solid var(--line); border-radius:16px;
+    padding:14px 18px; font-size:.92rem; color:var(--ink-soft); margin-top:4px;
+  }
+  .pay-note.show{display:block}
+
+  @media (max-width:960px){ .grid{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:680px){
+    .hero{padding:40px 20px 30px}
+    .hero-access{margin-top:22px; padding:11px 20px; font-size:.92rem; border-radius:22px}
+    .grid{grid-template-columns:repeat(2,1fr); gap:22px 14px}
+    .card h3{font-size:1.12rem}
+    .filters{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; padding-bottom:4px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+    .filters::-webkit-scrollbar{display:none}
+    .filter-btn{padding:8px 16px; font-size:.88rem; flex:none; white-space:nowrap}
+    .modal-grid{grid-template-columns:1fr}
+    .gallery-main img{max-height:64dvh}
+    .modal-body{padding:24px 24px calc(26px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+    .modal h3{font-size:1.7rem}
+    .como-funciona{padding:34px 24px}
+    .steps{grid-template-columns:1fr; gap:22px; margin-top:24px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .card-photo img,.btn,.gallery-thumb{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar"><strong>Prévia</strong> · fotos, preços e tamanhos ilustrativos · WhatsApp e pagamento provisórios</div>
+
+<header class="hero">
+  <span class="selo">Última chance do ano</span>
+  <h1>Bazar Nívea Store</h1>
+  <p class="hero-sub">Agora também online. Escolhe a peça, toca nela e reserva.</p>
+  <p class="hero-access"><span><span class="hero-access-dot" aria-hidden="true"></span>Acesso liberado só neste <em>fim de semana</em> de bazar</span></p>
+</header>
+
+<main class="wrap" id="pecas">
+  <div class="filters-bar">
+    <div class="filters" id="filters" role="group" aria-label="Filtrar por categoria"></div>
+    <div class="filter-meta">
+      <button class="toggle-btn" id="only-available" aria-pressed="false"><span class="track" aria-hidden="true"></span>Só disponíveis</button>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="como-funciona" aria-labelledby="como-funciona-titulo">
+    <h2 id="como-funciona-titulo">Como funciona</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3>Toca na peça</h3>
+        <p>Abre os detalhes e confere foto, tamanho e preço.</p>
+      </li>
+      <li>
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3>Reserva no WhatsApp</h3>
+        <p>A mensagem já vai pronta, é só enviar.</p>
+      </li>
+      <li>
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3>Paga em até 30 minutos</h3>
+        <p>Se não pagar nesse prazo, a peça é liberada novamente.</p>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="brand">Bazar Nívea Store</div>
+  <p>Prévia para aprovação. Antes de divulgar: WhatsApp real da Nívea, links de pagamento conectados e peças, preços e tamanhos de verdade.</p>
+</footer>
+
+<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Fechar">×</button>
+    <div class="modal-grid">
+      <div class="gallery">
+        <div class="gallery-stage" id="gallery-stage">
+          <button type="button" class="gallery-main" id="gallery-main" aria-label="Ampliar a foto da peça">
+            <img id="modal-img" src="assets/vestido-bordo-ombro.jpg" alt="">
+          </button>
+          <div class="gallery-badges">
+            <span class="cond-badge" id="cond-badge"></span>
+            <span class="reserved-badge" id="reserved-badge" hidden>Reservada</span>
+          </div>
+          <button type="button" class="gallery-arrow gal-prev" id="gal-prev" hidden aria-label="Foto anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="gallery-arrow gal-next" id="gal-next" hidden aria-label="Próxima foto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <span class="gallery-counter" id="gal-counter" hidden></span>
+          <span class="zoom-hint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+            Toque para ampliar
+          </span>
+        </div>
+        <div class="gallery-thumbs" id="gallery-thumbs" role="group" aria-label="Fotos da peça" hidden></div>
+      </div>
+      <div class="modal-body">
+        <h3 id="modal-title"></h3>
+        <p class="modal-size" id="modal-size"></p>
+        <div class="modal-price" id="modal-price"></div>
+        <p class="modal-price-note">Preço ilustrativo da prévia · disponibilidade confirmada no WhatsApp</p>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-actions" id="modal-actions"></div>
+        <div class="pay-note" id="pay-note">Na versão final, este botão abre o link de pagamento da peça para pagar com cartão de crédito. Nesta prévia o link ainda não está conectado — e nenhum dado de cartão é coletado aqui.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada da peça" hidden>
+  <img id="lightbox-img" src="assets/vestido-bordo-ombro.jpg" alt="">
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar foto ampliada">×</button>
+  <button type="button" class="gallery-arrow gal-prev" id="lb-prev" hidden aria-label="Foto anterior">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button type="button" class="gallery-arrow gal-next" id="lb-next" hidden aria-label="Próxima foto">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <span class="lightbox-status" id="lightbox-status"></span>
+</div>
+
+<script>
+  // Número provisório da prévia — trocar pelo WhatsApp real da Nívea antes de divulgar.
+  var WHATSAPP_NUMBER = "5592000000000";
+
+  var CATEGORIES = [
+    {label:"Todas", value:"Todas"},
+    {label:"Vestidos", value:"Vestidos"},
+    {label:"Conjuntos", value:"Conjuntos e macaquinhos"},
+    {label:"Sapatos", value:"Sapatos e acessórios"},
+    {label:"Semijoias & beleza", value:"Semijoias e cosméticos"}
+  ];
+
+  // Peças, preços e tamanhos ilustrativos da prévia.
+  // Mais fotos de uma peça: adicionar photos:["foto1.jpg","foto2.jpg"] nela —
+  // a galeria do detalhe mostra setas, contador e miniaturas automaticamente.
+  var PRODUCTS = [
+    {img:"vestido-bordo-ombro.jpg", name:"Vestido bordô ombro a ombro", cat:"Vestidos", size:"TAM M · 42", price:40, cond:"Seminova", desc:"Canelado com babado, daqueles que vestem sem esforço.", reserved:false},
+    {img:"macaquinho-branco-floral.jpg", name:"Macaquinho branco floral", cat:"Conjuntos e macaquinhos", size:"TAM P · 36", price:30, cond:"Seminova", desc:"Levinho e romântico, cara de tarde de domingo.", reserved:false},
+    {img:"vestido-longo-vermelho.jpg", name:"Vestido longo vermelho", cat:"Vestidos", size:"TAM M · 40", price:60, cond:"Nova", desc:"Fluido e marcante, para chegar chegando.", reserved:false},
+    {img:"cropped-lima-saia-branca.jpg", name:"Cropped verde-limão + saia branca", cat:"Conjuntos e macaquinhos", size:"TAM P · 38", price:50, cond:"Seminova", desc:"Look completo, fresco e cheio de cor.", reserved:false},
+    {img:"vestido-midi-laranja.jpg", name:"Vestido midi laranja", cat:"Vestidos", size:"TAM M · 40", price:50, cond:"Seminova", desc:"Com laço no busto e babado na barra, um charme.", reserved:false},
+    {img:"corset-vermelho-saia-branca.jpg", name:"Corset vermelho + saia branca", cat:"Conjuntos e macaquinhos", size:"TAM P · 36", price:60, cond:"Na etiqueta", desc:"Look de festa, estruturado e poderoso.", reserved:true},
+    {img:"vestido-rosa-bandagem.jpg", name:"Vestido rosa bandagem", cat:"Vestidos", size:"TAM P · 36", price:70, cond:"Na etiqueta", desc:"Justinho, com recortes que valorizam a cintura.", reserved:false},
+    {img:"blusa-rosa-saia-branca.jpg", name:"Blusa rosa + saia branca", cat:"Conjuntos e macaquinhos", size:"TAM M · 42", price:40, cond:"Seminova", desc:"Delicado e versátil, do trabalho ao passeio.", reserved:false},
+    {img:"macacao-azul-paisley.jpg", name:"Macacão azul paisley", cat:"Conjuntos e macaquinhos", size:"TAM M · 40", price:80, cond:"Nova", desc:"Pantalona estampada, elegância sem esforço.", reserved:false},
+    {img:"vestido-vermelho-poa.jpg", name:"Vestido vermelho poá", cat:"Vestidos", size:"TAM P · 38", price:40, cond:"Seminova", desc:"Rodado e retrô, pura fofura com atitude.", reserved:false},
+    {img:"cropped-azul-calca-marinho.jpg", name:"Cropped estampado + calça marinho", cat:"Conjuntos e macaquinhos", size:"TAM M · 42", price:60, cond:"Seminova", desc:"Alfaiataria leve com estampa azul e branca.", reserved:false},
+    {img:"vestido-midi-cinza.jpg", name:"Vestido midi cinza estampado", cat:"Vestidos", size:"TAM M · 40", price:70, cond:"Na etiqueta", desc:"Geométrico, com amarração nos ombros e cintinho.", reserved:false},
+    {img:"macaquinho-amarelo.jpg", name:"Macaquinho amarelo estampado", cat:"Conjuntos e macaquinhos", size:"TAM P · 38", price:30, cond:"Seminova", desc:"Solar, com folhagem e babado na barra.", reserved:false},
+    {img:"vestido-longo-preto.jpg", name:"Vestido longo preto estampado", cat:"Vestidos", size:"TAM G · 44", price:80, cond:"Nova", desc:"Manga longa e fluidez, clássico que não erra.", reserved:false},
+    {img:"vestido-vermelho-brilho.jpg", name:"Vestido vermelho com brilho", cat:"Vestidos", size:"TAM P · 36", price:70, cond:"Na etiqueta", desc:"Para a noite em que você quer brilhar.", reserved:true},
+    {img:"macaquinho-tropical.jpg", name:"Macaquinho tropical colorido", cat:"Conjuntos e macaquinhos", size:"TAM M · 40", price:20, cond:"Seminova", desc:"Estampa divertida, energia de verão o ano todo.", reserved:false},
+    {img:"vestido-listrado-rosa.jpg", name:"Vestido listrado rosa", cat:"Vestidos", size:"TAM M · 42", price:50, cond:"Seminova", desc:"Com botões e camadas, leve e arrumadinho.", reserved:false},
+    {img:"vestido-jeans.jpg", name:"Vestido jeans", cat:"Vestidos", size:"TAM P · 38", price:60, cond:"Seminova", desc:"Justinho, com laço e botões, coringa do guarda-roupa.", reserved:false},
+  ];
+
+  var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></svg>';
+  var CARD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg>';
+
+  function fmtPrice(v){ return "R$ " + v.toFixed(2).replace(".", ",").replace(",00", ""); }
+  function waLink(text){ return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text); }
+  function reserveText(p){
+    return "Oi, Nívea! Vi no bazar online e quero reservar esta peça: " + p.name +
+      " (" + p.size + ") por " + fmtPrice(p.price) + ". Ainda está disponível?";
+  }
+
+  var state = { cat: "Todas", onlyAvailable: false };
+  var grid = document.getElementById("grid");
+  var countEl = document.getElementById("count");
+  var filtersEl = document.getElementById("filters");
+
+  CATEGORIES.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "filter-btn";
+    b.textContent = c.label;
+    b.setAttribute("aria-pressed", c.value === state.cat ? "true" : "false");
+    b.addEventListener("click", function(){
+      state.cat = c.value;
+      filtersEl.querySelectorAll(".filter-btn").forEach(function(x, i){
+        x.setAttribute("aria-pressed", CATEGORIES[i].value === c.value ? "true" : "false");
+      });
+      render();
+    });
+    filtersEl.appendChild(b);
+  });
+
+  var toggle = document.getElementById("only-available");
+  toggle.addEventListener("click", function(){
+    state.onlyAvailable = !state.onlyAvailable;
+    toggle.setAttribute("aria-pressed", state.onlyAvailable ? "true" : "false");
+    render();
+  });
+
+  function cardHtml(p, i){
+    return '<button type="button" class="card' + (p.reserved ? " reserved" : "") + '" data-open="' + i + '" aria-label="Ver detalhes: ' + p.name + '">' +
+      '<span class="card-photo">' +
+        '<img src="assets/' + p.img + '" alt="' + p.name + '" loading="lazy">' +
+        '<span class="badge' + (p.reserved ? " badge-off" : "") + '">' + (p.reserved ? "Reservada" : "Disponível") + '</span>' +
+      '</span>' +
+      '<span class="card-info">' +
+        '<h3>' + p.name + '</h3>' +
+        '<span class="card-line"><span class="card-size">' + p.size + '</span>' +
+        '<span class="card-price">' + fmtPrice(p.price) + '</span></span>' +
+      '</span></button>';
+  }
+
+  function render(){
+    var list = PRODUCTS.map(function(p, i){ return {p:p, i:i}; }).filter(function(x){
+      if (state.cat !== "Todas" && x.p.cat !== state.cat) return false;
+      if (state.onlyAvailable && x.p.reserved) return false;
+      return true;
+    });
+    grid.innerHTML = list.length
+      ? list.map(function(x){ return cardHtml(x.p, x.i); }).join("")
+      : '<p class="empty">Nenhuma peça por aqui com esse filtro. Tenta outra categoria.</p>';
+    countEl.textContent = list.length + (list.length === 1 ? " peça" : " peças");
+    grid.querySelectorAll("[data-open]").forEach(function(el){
+      el.addEventListener("click", function(){
+        openDetail(PRODUCTS[parseInt(el.getAttribute("data-open"), 10)]);
+      });
+    });
+  }
+
+  var backdrop = document.getElementById("modal-backdrop");
+  var payNote = document.getElementById("pay-note");
+  var lastFocus = null;
+
+  // Galeria do detalhe: foto inteira, sem corte. Com mais de uma foto,
+  // aparecem setas, contador e miniaturas; toque na foto amplia em tela cheia.
+  var gallery = { photos: [], index: 0, name: "" };
+  var modalImg = document.getElementById("modal-img");
+  var thumbsEl = document.getElementById("gallery-thumbs");
+  var counterEl = document.getElementById("gal-counter");
+  var galPrev = document.getElementById("gal-prev");
+  var galNext = document.getElementById("gal-next");
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lightbox-img");
+  var lbPrev = document.getElementById("lb-prev");
+  var lbNext = document.getElementById("lb-next");
+  var lbStatus = document.getElementById("lightbox-status");
+
+  function photosOf(p){
+    return (p.photos && p.photos.length) ? p.photos : [p.img];
+  }
+  function setPhoto(i){
+    var n = gallery.photos.length;
+    if (!n) return;
+    gallery.index = (i + n) % n;
+    var src = "assets/" + gallery.photos[gallery.index];
+    var label = gallery.name + (n > 1 ? " — foto " + (gallery.index + 1) + " de " + n : "");
+    modalImg.src = src;
+    modalImg.alt = label;
+    lbImg.src = src;
+    lbImg.alt = label;
+    resetZoom();
+    var multi = n > 1;
+    galPrev.hidden = !multi;
+    galNext.hidden = !multi;
+    counterEl.hidden = !multi;
+    lbPrev.hidden = !multi;
+    lbNext.hidden = !multi;
+    thumbsEl.hidden = !multi;
+    counterEl.textContent = (gallery.index + 1) + " / " + n;
+    lbStatus.textContent = (multi ? (gallery.index + 1) + " / " + n + " · " : "") + "Toque na foto para aproximar";
+    if (multi) {
+      thumbsEl.querySelectorAll(".gallery-thumb").forEach(function(t, j){
+        t.setAttribute("aria-current", j === gallery.index ? "true" : "false");
+      });
+    }
+  }
+  function buildThumbs(){
+    thumbsEl.innerHTML = gallery.photos.map(function(src, j){
+      return '<button type="button" class="gallery-thumb" data-thumb="' + j + '" aria-current="false" ' +
+        'aria-label="Ver foto ' + (j + 1) + ' de ' + gallery.photos.length + '">' +
+        '<img src="assets/' + src + '" alt=""></button>';
+    }).join("");
+    thumbsEl.querySelectorAll("[data-thumb]").forEach(function(t){
+      t.addEventListener("click", function(){
+        setPhoto(parseInt(t.getAttribute("data-thumb"), 10));
+      });
+    });
+  }
+  galPrev.addEventListener("click", function(){ setPhoto(gallery.index - 1); });
+  galNext.addEventListener("click", function(){ setPhoto(gallery.index + 1); });
+  lbPrev.addEventListener("click", function(){ setPhoto(gallery.index - 1); });
+  lbNext.addEventListener("click", function(){ setPhoto(gallery.index + 1); });
+
+  // Deslizar para trocar de foto (galeria e foto ampliada, sem zoom)
+  function addSwipe(el, canSwipe, onSwipe){
+    var startX = null;
+    el.addEventListener("touchstart", function(e){
+      startX = e.touches[0].clientX;
+    }, {passive: true});
+    el.addEventListener("touchend", function(e){
+      if (startX === null || !canSwipe()) { startX = null; return; }
+      var dx = e.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 42) onSwipe(dx < 0 ? 1 : -1);
+    }, {passive: true});
+  }
+  var stageSwiped = false;
+  addSwipe(document.getElementById("gallery-stage"),
+    function(){ return gallery.photos.length > 1; },
+    function(dir){ stageSwiped = true; setPhoto(gallery.index + dir); });
+
+  // Foto ampliada: toque aproxima/afasta, arrastar move quando aproximada
+  var zoom = { on: false, x: 0, y: 0, dragging: false, sx: 0, sy: 0, moved: false };
+  function applyZoom(){
+    lbImg.style.transform = zoom.on
+      ? "translate(" + zoom.x + "px," + zoom.y + "px) scale(2.2)" : "";
+    lbImg.classList.toggle("zoomed", zoom.on);
+  }
+  function resetZoom(){
+    zoom.on = false; zoom.x = 0; zoom.y = 0; zoom.dragging = false;
+    applyZoom();
+  }
+  function openLightbox(){
+    lightbox.hidden = false;
+    resetZoom();
+    document.getElementById("lightbox-close").focus();
+  }
+  function closeLightbox(){
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    resetZoom();
+    document.getElementById("gallery-main").focus();
+  }
+  document.getElementById("gallery-main").addEventListener("click", function(){
+    if (stageSwiped) { stageSwiped = false; return; }
+    openLightbox();
+  });
+  document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", function(e){
+    if (e.target === lightbox) closeLightbox();
+  });
+  addSwipe(lightbox,
+    function(){ return gallery.photos.length > 1 && !zoom.on; },
+    function(dir){ zoom.moved = true; setPhoto(gallery.index + dir); });
+  lbImg.addEventListener("click", function(){
+    if (zoom.moved) { zoom.moved = false; return; }
+    zoom.on = !zoom.on;
+    zoom.x = 0; zoom.y = 0;
+    applyZoom();
+  });
+  lbImg.addEventListener("pointerdown", function(e){
+    if (!zoom.on) return;
+    zoom.dragging = true; zoom.moved = false;
+    zoom.sx = e.clientX - zoom.x;
+    zoom.sy = e.clientY - zoom.y;
+    if (lbImg.setPointerCapture) {
+      try { lbImg.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+  });
+  lbImg.addEventListener("pointermove", function(e){
+    if (!zoom.dragging) return;
+    var nx = e.clientX - zoom.sx;
+    var ny = e.clientY - zoom.sy;
+    if (Math.abs(nx - zoom.x) + Math.abs(ny - zoom.y) > 4) zoom.moved = true;
+    zoom.x = nx; zoom.y = ny;
+    applyZoom();
+  });
+  lbImg.addEventListener("pointerup", function(){ zoom.dragging = false; });
+  lbImg.addEventListener("pointercancel", function(){ zoom.dragging = false; });
+
+  function openDetail(p){
+    lastFocus = document.activeElement;
+    gallery.photos = photosOf(p);
+    gallery.name = p.name;
+    buildThumbs();
+    setPhoto(0);
+    document.getElementById("cond-badge").textContent = p.cond;
+    document.getElementById("reserved-badge").hidden = !p.reserved;
+    document.getElementById("modal-title").textContent = p.name;
+    document.getElementById("modal-size").textContent =
+      p.size + " · " + (p.reserved ? "Reservada" : "Disponível");
+    document.getElementById("modal-desc").textContent = p.desc;
+    document.getElementById("modal-price").textContent = fmtPrice(p.price);
+    payNote.classList.remove("show");
+    var actions = document.getElementById("modal-actions");
+    if (p.reserved) {
+      actions.innerHTML = '<span class="btn-disabled">Já reservada</span>' +
+        '<a class="btn btn-ghost" href="' + waLink("Oi, Nívea! Vi no bazar online a peça " + p.name + " (" + p.size + "), mas ela aparece reservada. Se liberar, me avisa?") + '" target="_blank" rel="noopener">Pedir aviso se liberar</a>';
+    } else {
+      actions.innerHTML =
+        '<a class="btn btn-wa" href="' + waLink(reserveText(p)) + '" target="_blank" rel="noopener">' + WA_ICON + 'Reservar no WhatsApp</a>' +
+        '<button class="btn btn-ghost" type="button" id="modal-pay">' + CARD_ICON + 'Pagar no cartão</button>';
+      document.getElementById("modal-pay").addEventListener("click", function(){
+        payNote.classList.toggle("show");
+      });
+    }
+    backdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("modal-close").focus();
+  }
+  function closeDetail(){
+    lightbox.hidden = true;
+    resetZoom();
+    backdrop.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  document.getElementById("modal-close").addEventListener("click", closeDetail);
+  backdrop.addEventListener("click", function(e){ if (e.target === backdrop) closeDetail(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") {
+      if (!lightbox.hidden) closeLightbox();
+      else closeDetail();
+      return;
+    }
+    if (gallery.photos.length > 1 && backdrop.classList.contains("open")) {
+      if (e.key === "ArrowLeft") setPhoto(gallery.index - 1);
+      if (e.key === "ArrowRight") setPhoto(gallery.index + 1);
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>
