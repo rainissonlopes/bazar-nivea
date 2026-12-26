@@ -359,7 +359,6 @@
         <p class="modal-price-note">Preço ilustrativo da prévia · disponibilidade confirmada no WhatsApp</p>
         <p class="modal-desc" id="modal-desc"></p>
         <div class="modal-actions" id="modal-actions"></div>
-        <div class="pay-note" id="pay-note">Na versão final, este botão abre o link de pagamento da peça para pagar com cartão de crédito. Nesta prévia o link ainda não está conectado — e nenhum dado de cartão é coletado aqui.</div>
       </div>
     </div>
   </div>
@@ -482,7 +481,6 @@
   }
 
   var backdrop = document.getElementById("modal-backdrop");
-  var payNote = document.getElementById("pay-note");
   var lastFocus = null;
 
   // Galeria do detalhe: foto inteira, sem corte. Com mais de uma foto,
@@ -635,18 +633,13 @@
       p.size + " · " + (p.reserved ? "Reservada" : "Disponível");
     document.getElementById("modal-desc").textContent = p.desc;
     document.getElementById("modal-price").textContent = fmtPrice(p.price);
-    payNote.classList.remove("show");
     var actions = document.getElementById("modal-actions");
     if (p.reserved) {
       actions.innerHTML = '<span class="btn-disabled">Já reservada</span>' +
         '<a class="btn btn-ghost" href="' + waLink("Oi, Nívea! Vi no bazar online a peça " + p.name + " (" + p.size + "), mas ela aparece reservada. Se liberar, me avisa?") + '" target="_blank" rel="noopener">Pedir aviso se liberar</a>';
     } else {
       actions.innerHTML =
-        '<a class="btn btn-wa" href="' + waLink(reserveText(p)) + '" target="_blank" rel="noopener">' + WA_ICON + 'Reservar no WhatsApp</a>' +
-        '<button class="btn btn-ghost" type="button" id="modal-pay">' + CARD_ICON + 'Pagar no cartão</button>';
-      document.getElementById("modal-pay").addEventListener("click", function(){
-        payNote.classList.toggle("show");
-      });
+        '<a class="btn btn-wa" href="' + waLink(reserveText(p)) + '" target="_blank" rel="noopener">' + WA_ICON + 'Reservar no WhatsApp</a>';
     }
     backdrop.classList.add("open");
     document.body.style.overflow = "hidden";
